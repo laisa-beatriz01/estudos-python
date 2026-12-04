@@ -1,17 +1,16 @@
 valores = list()
-for n in range(0, 5):
+for c in range(0, 5):
     num = int(input('Digite um valor: '))
-    valores.append(num)
-    if len(valores) == 1:
+    if c == 0 or num > valores[-1]:
+        valores.append(num)
         print(f'Adicionado ao final da lista...')
-    elif num > valores[1]
-        valores.insert(1, n)
     else:
-        print(f'Adicionado na posição {n-1} da lista...')
-
-
-
-
-
-print('-='*20)
+        pos = 0
+        while pos < len(valores):
+            if num <= valores[pos]:
+                valores.insert(pos, num)
+                print(f'Adicionado na posição {pos} da lista...')
+                break
+            pos += 1
+print('-='*30)
 print(f'Valores digitados em ordem foram: {valores}')
